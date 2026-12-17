@@ -1,0 +1,14 @@
+{
+    "name": "switch",
+    "private": true,
+    "description": "A machine covered in switches, with one job: turn them all off again. You flip them on, it flips them back.",
+    "type": "module",
+    "scripts": {
+        "postinstall": "node -e \"require('fs').cpSync('node_modules/toybox-kit/src', 'public/vendor/toybar', { recursive: true })\"",
+        "start": "npx serve public",
+        "test": "node --test"
+    },
+    "dependencies": {
+        "toybox-kit": "0.2.1"
+    }
+}
