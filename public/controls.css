@@ -1,0 +1,101 @@
+/* Switch's own pieces inside the toolbar (menu headings). They live in the toolbar's shadow
+   root, so they use its colours (--fg, --edge-soft...). */
+
+.menu-heading {
+    align-self: stretch;
+    margin: 10px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--edge-soft);
+    color: var(--fg);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.row:first-child > .menu-heading {
+    margin-top: 0;
+    padding-top: 2px;
+    border-top: 0;
+}
+
+/* Long choices (looks) wrap onto a second line on narrow phones. The highlight behind the
+   chosen one is only measured again when the row changes size, so wrapping waits until the
+   font has loaded (see toy-bar.js). */
+.sheet .modes {
+    flex-wrap: var(--choices-wrap, nowrap);
+}
+
+/* The camera menu: the machine from above, where the camera is, and a button on each side. */
+.views {
+    position: relative;
+    width: 208px;
+    height: 168px;
+    margin: 2px auto;
+}
+
+.views svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.views-ring {
+    fill: none;
+    stroke: var(--edge-soft);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+}
+
+.views-body {
+    fill: var(--surface);
+    stroke: var(--fg);
+    stroke-width: 2;
+}
+
+.views-beam {
+    stroke: var(--fg);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.35;
+}
+
+.views-dot {
+    fill: var(--accent, #f2c14e);
+    stroke: var(--fg);
+    stroke-width: 2;
+}
+
+.views-spot {
+    position: absolute;
+    translate: -50% -50%;
+    min-height: 28px;
+    padding: 0 11px;
+    border: 1.5px solid var(--fg);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--fg);
+    font:
+        600 12.5px Sora,
+        system-ui,
+        sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background 0.15s,
+        color 0.15s;
+}
+
+.views-spot:hover {
+    background: var(--hover);
+}
+
+.views-spot.on {
+    background: var(--fg);
+    color: var(--surface);
+}
+
+.views-spot:focus-visible {
+    outline: 2px solid var(--accent, #f2c14e);
+    outline-offset: 2px;
+}
